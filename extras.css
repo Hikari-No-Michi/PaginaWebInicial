@@ -82,3 +82,31 @@
 .cb-btn{font-weight:800;font-family:inherit}
 .cb-btn.cb-xmas .cb-lbl{font-weight:800}
 @media(max-width:560px){.cb-lbl small{display:none}.cb-btn.cb-xmas{padding:6px 16px 6px 8px}}
+
+/* ===== Gatito robótico ===== */
+.cb-btn.cb-cat{background:none;border:0;box-shadow:none;padding:0;left:14px;bottom:10px;display:block;width:128px;filter:drop-shadow(4px 5px 0 rgba(22,33,62,.28));transition:transform .2s;animation:cbfloat 3.2s ease-in-out infinite}
+.cb-btn.cb-cat:hover{transform:scale(1.08) rotate(-3deg);box-shadow:none}
+.cb-svg{display:block;width:128px;height:auto;overflow:visible}
+.cb-pill{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);white-space:nowrap;background:#E85D04;color:#fff;border:2.5px solid #16213E;border-radius:999px;padding:7px 14px;font-weight:800;font-size:.85rem;box-shadow:3px 3px 0 #16213E}
+.xmas .cb-pill{background:#D62828}
+.cb-eyes{transform-box:fill-box;transform-origin:center;animation:cbblink 5s infinite}
+.cb-glow{animation:cbglow 1.6s ease-in-out infinite}
+.cb-pom{transform-box:fill-box;transform-origin:center;animation:cbpom 2.4s ease-in-out infinite}
+@keyframes cbfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes cbblink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes cbglow{0%,100%{fill:#FF4D6D}50%{fill:#FFD166}}
+@keyframes cbpom{0%,100%{transform:translate(0,0)}50%{transform:translate(2px,3px)}}
+.xmas .cb-panel,.cb-panel{bottom:170px;max-height:calc(100vh - 200px);left:14px}
+.cb-bub{bottom:176px;left:22px}
+@media(max-width:560px){
+ .cb-btn.cb-cat{left:8px;bottom:8px;width:100px}.cb-svg{width:100px}
+ .cb-pill{font-size:.74rem;padding:5px 10px}
+ .xmas .cb-panel,.cb-panel{bottom:146px;left:8px;max-height:calc(100vh - 170px)}
+ .cb-bub{bottom:150px;left:12px}
+}
+@media(prefers-reduced-motion:reduce){.cb-btn.cb-cat,.cb-eyes,.cb-glow,.cb-pom{animation:none}}
+.cb-btn.cb-cat{width:150px}.cb-svg{width:150px}
+.cb-pill{font-size:1rem;padding:7px 18px}
+.xmas .cb-panel,.cb-panel{bottom:196px;max-height:calc(100vh - 225px)}
+.cb-bub{bottom:200px}
+@media(max-width:560px){.cb-btn.cb-cat{width:112px}.cb-svg{width:112px}.cb-pill{font-size:.82rem;padding:5px 12px}.xmas .cb-panel,.cb-panel{bottom:158px;max-height:calc(100vh - 180px)}.cb-bub{bottom:162px}}
