@@ -8,6 +8,7 @@ var WAHTML='<div class="cb-wa"><a href="'+wa(WB,'Benjamín')+'" target="_blank" 
 
 /* ---------- Navidad ---------- */
 if(NAVIDAD){
+  document.body.classList.add('xmas');
   var bar=document.createElement('div');bar.className='xmas-bar';
   bar.innerHTML='🎄 <b>Felices fiestas</b> de parte de Benjamín y Diego 🎁';
   document.body.insertBefore(bar,document.body.firstChild);
@@ -54,7 +55,7 @@ function reply(txt){
   if(/persona|humano|asesor/.test(n)){return T[15].a;}
   return best>-1?T[best].a:FALL;
 }
-var btn=document.createElement('button');btn.className='cb-btn';btn.type='button';btn.textContent='💬 ¿Dudas?';btn.setAttribute('aria-expanded','false');
+var btn=document.createElement('button');btn.className='cb-btn';btn.type='button';btn.textContent="💬 ¿Dudas?";btn.setAttribute('aria-expanded','false');
 var panel=document.createElement('div');panel.className='cb-panel';panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Asistente de preguntas');
 panel.innerHTML='<div class="cb-head"><div>Asistente de Benjamín y Diego<small>Respuestas sobre nuestras páginas web</small></div><button class="cb-x" type="button" aria-label="Cerrar">×</button></div><div class="cb-msgs"></div><div class="cb-q"></div><form class="cb-form"><input type="text" placeholder="Escribe tu duda…" aria-label="Tu duda" maxlength="200" autocomplete="off"><button type="submit">Enviar</button></form>';
 document.body.appendChild(btn);document.body.appendChild(panel);

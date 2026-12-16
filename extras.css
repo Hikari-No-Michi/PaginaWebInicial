@@ -37,3 +37,31 @@
 @keyframes xs{to{transform:translateY(105vh) translateX(40px) rotate(260deg)}}
 .xmas-foot{margin-top:6px}
 @media(prefers-reduced-motion:reduce){.xmas-snow{display:none}.xmas-lights{animation:none}}
+
+/* ===== Más Navidad (solo con body.xmas) ===== */
+.xmas{--hatR:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 80'%3E%3Cpath d='M12 66C14 30 40 8 74 14C64 26 80 46 90 66Z' fill='%23D62828' stroke='%2316213E' stroke-width='3' stroke-linejoin='round'/%3E%3Crect x='5' y='62' width='90' height='16' rx='8' fill='%23fff' stroke='%2316213E' stroke-width='3'/%3E%3Ccircle cx='76' cy='14' r='9' fill='%23fff' stroke='%2316213E' stroke-width='3'/%3E%3C/svg%3E");
+ --hatG:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 80'%3E%3Cpath d='M12 66C14 30 40 8 74 14C64 26 80 46 90 66Z' fill='%23165B33' stroke='%2316213E' stroke-width='3' stroke-linejoin='round'/%3E%3Crect x='5' y='62' width='90' height='16' rx='8' fill='%23fff' stroke='%2316213E' stroke-width='3'/%3E%3Ccircle cx='76' cy='14' r='9' fill='%23FFC857' stroke='%2316213E' stroke-width='3'/%3E%3C/svg%3E")}
+.xmas .plan,.xmas .why>div,.xmas .cost,.xmas .step,.xmas .profile,.xmas .duo>div,.xmas .mock{position:relative}
+.xmas .plan::after,.xmas .why>div::after,.xmas .cost::after,.xmas .step::after,.xmas .profile::after,.xmas .duo>div::after,.xmas .mock::after{content:"";position:absolute;top:-33px;right:16px;width:62px;height:50px;background:var(--hatR) center/contain no-repeat;transform:rotate(9deg);pointer-events:none;z-index:2}
+.xmas .plan:nth-child(even)::after,.xmas .why>div:nth-child(even)::after,.xmas .cost:nth-child(even)::after,.xmas .step:nth-child(even)::after,.xmas .profile:nth-child(even)::after,.xmas .duo>div:nth-child(even)::after{background-image:var(--hatG);transform:rotate(-8deg)}
+.xmas .plan .ribbon,.xmas .plan .best{z-index:3}
+.xmas .mock::after{top:-26px;right:auto;left:28px;transform:rotate(-12deg);width:70px;height:56px}
+/* gorrito pequeño en los avatares */
+.xmas .av{position:relative;overflow:visible}
+.xmas .av::after{content:"";position:absolute;top:-20px;right:-10px;width:40px;height:32px;background:var(--hatR) center/contain no-repeat;transform:rotate(14deg)}
+/* detalles de texto */
+.xmas .hero .tag::before{content:"🎅 "}
+.xmas .kicker::before{content:"❄ "}
+.xmas .logo::after{content:" 🎄"}
+.xmas h2::after{content:" 🎁";font-size:.7em}
+.xmas .note .big{color:#FFC857}
+.xmas .note::after{content:"🎄";font-size:2rem;margin-left:auto}
+.xmas .skills span{border-color:#165B33}
+.xmas .plan .price,.xmas .cost .v{text-shadow:2px 2px 0 rgba(22,91,51,.14)}
+/* bastón de caramelo sobre el pie de página */
+.xmas footer{border-top:10px solid transparent;border-image:repeating-linear-gradient(135deg,#D62828 0 14px,#fff 14px 28px) 10;padding-top:30px}
+/* nieve acumulada sobre las tarjetas */
+.xmas .plan,.xmas .profile,.xmas .cost,.xmas .step,.xmas .why>div,.xmas .duo>div{background-image:linear-gradient(#fff,#fff)}
+@media(max-width:860px){.xmas .plan::after,.xmas .why>div::after,.xmas .cost::after,.xmas .step::after,.xmas .profile::after,.xmas .duo>div::after{width:52px;height:42px;top:-28px}.xmas .mock::after{display:none}}
+.xmas .plan:nth-child(2)::after{right:auto;left:16px}
+.xmas .mock::after{left:auto;right:34px;top:-30px;transform:rotate(10deg)}
