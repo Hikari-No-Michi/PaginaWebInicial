@@ -55,9 +55,9 @@ function reply(txt){
   if(/persona|humano|asesor/.test(n)){return T[15].a;}
   return best>-1?T[best].a:FALL;
 }
-var btn=document.createElement('button');btn.className='cb-btn';btn.type='button';btn.textContent="💬 ¿Dudas?";btn.setAttribute('aria-expanded','false');
+var btn=document.createElement('button');btn.className='cb-btn';btn.type='button';if(NAVIDAD){btn.classList.add('cb-xmas');btn.innerHTML='<span class="cb-santa" aria-hidden="true">🎅</span><span class="cb-lbl">¿Dudas?<small>Pregúntame aquí</small></span>';}else{btn.textContent='💬 ¿Dudas?';}btn.setAttribute('aria-expanded','false');
 var panel=document.createElement('div');panel.className='cb-panel';panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Asistente de preguntas');
-panel.innerHTML='<div class="cb-head"><div>Asistente de Benjamín y Diego<small>Respuestas sobre nuestras páginas web</small></div><button class="cb-x" type="button" aria-label="Cerrar">×</button></div><div class="cb-msgs"></div><div class="cb-q"></div><form class="cb-form"><input type="text" placeholder="Escribe tu duda…" aria-label="Tu duda" maxlength="200" autocomplete="off"><button type="submit">Enviar</button></form>';
+panel.innerHTML='<div class="cb-head"><div>'+(NAVIDAD?'🎅 ':'')+'Asistente de Benjamín y Diego<small>Respuestas sobre nuestras páginas web</small></div><button class="cb-x" type="button" aria-label="Cerrar">×</button></div><div class="cb-msgs"></div><div class="cb-q"></div><form class="cb-form"><input type="text" placeholder="Escribe tu duda…" aria-label="Tu duda" maxlength="200" autocomplete="off"><button type="submit">Enviar</button></form>';
 document.body.appendChild(btn);document.body.appendChild(panel);
 var msgs=panel.querySelector('.cb-msgs'),q=panel.querySelector('.cb-q'),form=panel.querySelector('form'),inp=panel.querySelector('input');
 function add(cls,html,isText){var d=document.createElement('div');d.className='cb-m '+cls;if(isText)d.textContent=html;else d.innerHTML=html;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}
@@ -65,8 +65,12 @@ function ask(t){t=t.trim();if(!t)return;add('me',t,true);setTimeout(function(){a
 SUG.forEach(function(s){var b=document.createElement('button');b.type='button';b.textContent=s;b.onclick=function(){ask(s);};q.appendChild(b);});
 var opened=false;
 function toggle(){var o=!panel.classList.contains('open');panel.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);
-  if(o&&!opened){opened=true;add('bot',(NAVIDAD?'¡Felices fiestas! 🎄 ':'')+'Hola, soy el asistente de Benjamín y Diego. Pregúntame sobre precios, plazos, pagos, dominio y hosting de nuestras páginas web.');}
+  if(o&&!opened){opened=true;add('bot',(NAVIDAD?'¡Jo, jo, jo! Felices fiestas 🎄 ':'')+'Hola, soy el asistente de Benjamín y Diego. Pregúntame sobre precios, plazos, pagos, dominio y hosting de nuestras páginas web.');}
   if(o)inp.focus();}
+var bub=null;
+if(NAVIDAD){setTimeout(function(){if(panel.classList.contains('open'))return;bub=document.createElement('div');bub.className='cb-bub';bub.textContent='¡Jo, jo, jo! ¿Tienes dudas? 🎄';document.body.appendChild(bub);setTimeout(function(){if(bub){bub.remove();bub=null;}},9000);},2500);}
+function hideBub(){if(bub){bub.remove();bub=null;}}
+btn.addEventListener('click',hideBub);
 btn.onclick=toggle;panel.querySelector('.cb-x').onclick=toggle;
 form.onsubmit=function(e){e.preventDefault();ask(inp.value);inp.value='';};
 })();
