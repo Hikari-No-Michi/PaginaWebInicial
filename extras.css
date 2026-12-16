@@ -110,3 +110,10 @@
 .xmas .cb-panel,.cb-panel{bottom:196px;max-height:calc(100vh - 225px)}
 .cb-bub{bottom:200px}
 @media(max-width:560px){.cb-btn.cb-cat{width:112px}.cb-svg{width:112px}.cb-pill{font-size:.82rem;padding:5px 12px}.xmas .cb-panel,.cb-panel{bottom:158px;max-height:calc(100vh - 180px)}.cb-bub{bottom:162px}}
+
+/* ===== Oferta navideña ===== */
+.badge-xmas{display:inline-block;background:#D62828;color:#fff;font-weight:800;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 11px;border:2px solid #16213E;margin:2px 0 8px}
+.old{color:#8A91A5!important;text-decoration:line-through;font-size:.5em;font-weight:700;margin-left:4px;letter-spacing:0;text-shadow:none!important;white-space:nowrap}
+.promo-note{font-size:.78rem;color:#5B6378;margin:2px 0 8px;line-height:1.35}
+.xmas-bar{line-height:1.4}
+.tbl .old,.hero .mini .old{font-size:.85em;margin-left:6px}
